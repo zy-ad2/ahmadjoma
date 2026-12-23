@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <!-- Lucide icons (اختياري: الموقع يعمل بدونها) -->
-<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="https://unpkg.com/lucide@0.468.0" defer></script>
 <style>
 /* ===================== المتغيرات والألوان ===================== */
 :root{
@@ -278,6 +278,32 @@ html.smart main{max-width:none}
 html.smart .backdrop{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap');
+:root{--chalk:#f5b83d}
+body{font-family:'IBM Plex Sans Arabic','Cairo',Tahoma,sans-serif}
+header.top{background:#0f1d3a;border-bottom:3px solid var(--chalk)}
+.app{grid-template-columns:minmax(0,1fr)}
+.sidebar,html.smart .sidebar{position:sticky!important;top:68px;inset-inline:auto;width:auto!important;height:auto!important;transform:none!important;z-index:40;padding:.4rem 1rem;box-shadow:none;border:0;border-bottom:1px solid var(--border)}
+.nav{display:flex;gap:.3rem;overflow-x:auto}.nav a{white-space:nowrap;margin:0;min-height:46px}
+.side-note,.menu-btn{display:none!important}h1:focus{outline:0}.nav a{padding:.4rem .7rem;gap:.4rem}@media(min-width:801px){.nav{flex-wrap:wrap}}
+.intro h1{font-size:2rem;margin:0}.intro p{color:var(--muted)}
+.years{display:flex;gap:.8rem;margin:1rem 0}
+.years button{flex:1;max-width:280px;background:var(--card);border:2px solid var(--border);border-radius:14px;padding:.7rem;display:grid}
+.years b{font-size:1.3rem}.years span{color:var(--muted)}
+.years [aria-selected=true]{background:#0f1d3a;border-color:var(--chalk);color:#fff}.years [aria-selected=true] span{color:var(--chalk)}
+.course{display:grid;grid-template-columns:300px minmax(0,1fr);gap:1.5rem;align-items:start}
+.rail{list-style:none;margin:0;padding:0}
+.rail button{width:100%;display:flex;gap:.7rem;align-items:center;text-align:start;min-height:56px;border:0;background:none;border-radius:12px;padding:.4rem .6rem;font-weight:600}
+.rail i{font-style:normal;width:2rem;height:2rem;flex:none;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center}
+.rail [aria-current=true]{background:var(--light)}.rail [aria-current=true] i{background:var(--chalk);border-color:var(--chalk);color:#0f1d3a}
+.lesson{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:clamp(1rem,3vw,2rem)}
+.lesson h2{font-size:1.7rem}.lesson h3{margin-top:1.2rem}
+.topics{columns:2 220px;padding-inline-start:1.2rem}
+.laws a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:.7rem 0;border-bottom:1px solid var(--border);text-decoration:none;color:var(--text)}
+.laws bdi,.eq{font-family:'STIX Two Math','Cambria Math','Times New Roman',serif;font-size:1.4rem}
+@media(max-width:800px){.course{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -306,47 +332,11 @@ html.smart .backdrop{display:none!important}
 
     <!-- ================= الرئيسية ================= -->
     <section class="page" id="p-home" hidden>
-      <div class="hero">
-        <div>
-          <span class="tag"><i data-lucide="atom"></i> Ahmed Gomaa Physics Lab</span>
-          <h1>مرحباً بك في معمل الفيزياء</h1>
-          <p>افهم القوانين، جرّب بنفسك، واكتشف الفيزياء بطريقة أسهل.</p>
-          <div class="btnrow">
-            <a class="btn btn-primary btn-lg" href="#calc"><i data-lucide="calculator"></i> ابدأ الحساب</a>
-            <a class="btn btn-ghost btn-lg" href="#labs"><i data-lucide="flask-conical"></i> جرّب تجربة</a>
-          </div>
-        </div>
-        <div class="illus hide-smart" aria-hidden="true">
-          <svg viewBox="0 0 400 320">
-            <defs><radialGradient id="gl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#38BDF8" stop-opacity=".45"/><stop offset="1" stop-color="#38BDF8" stop-opacity="0"/></radialGradient></defs>
-            <circle cx="200" cy="160" r="150" fill="url(#gl)"/>
-            <g class="orbit" fill="none" stroke="#bae6fd" stroke-width="2.5">
-              <ellipse cx="200" cy="160" rx="130" ry="46"/>
-              <ellipse cx="200" cy="160" rx="130" ry="46" transform="rotate(60 200 160)"/>
-              <ellipse cx="200" cy="160" rx="130" ry="46" transform="rotate(120 200 160)"/>
-              <circle r="8" fill="#fff" stroke="none"><animateMotion dur="4s" repeatCount="indefinite" path="M70,160 a130,46 0 1,0 260,0 a130,46 0 1,0 -260,0"/></circle>
-              <g transform="rotate(60 200 160)"><circle r="8" fill="#fde68a" stroke="none"><animateMotion dur="5s" repeatCount="indefinite" path="M70,160 a130,46 0 1,0 260,0 a130,46 0 1,0 -260,0"/></circle></g>
-              <g transform="rotate(120 200 160)"><circle r="8" fill="#86efac" stroke="none"><animateMotion dur="6s" repeatCount="indefinite" path="M70,160 a130,46 0 1,0 260,0 a130,46 0 1,0 -260,0"/></circle></g>
-            </g>
-            <circle cx="200" cy="160" r="20" fill="#2563EB" stroke="#fff" stroke-width="3"/>
-            <circle cx="194" cy="154" r="6" fill="#93c5fd"/>
-          </svg>
-          <span class="fchip" style="top:6%;inset-inline-start:2%">F = m·a</span>
-          <span class="fchip" style="top:44%;inset-inline-end:0;animation-delay:-1.5s">v = d / t</span>
-          <span class="fchip" style="bottom:6%;inset-inline-start:8%;animation-delay:-3s">KE = ½mv²</span>
-        </div>
-      </div>
-      <div class="stats" id="stats"></div>
-      <h2 style="margin-top:1rem">ماذا تريد أن تفعل اليوم؟</h2>
-      <div class="grid g3" id="feats"></div>
-      <div class="card strip">
-        <div><b>عندك مسألة مكتوبة؟</b><br><span class="muted">الصقها في محلّل المسائل وسيحاول استخراج المعطيات والمطلوب (محلّل نصوص بسيط وليس ذكاءً اصطناعياً).</span></div>
-        <a class="btn btn-primary" href="#solver"><i data-lucide="file-search"></i> افتح المحلّل</a>
-      </div>
-      <footer class="foot hide-smart">معمل الأستاذ أحمد جمعة — Ahmed Gomaa Physics Lab · الفيزياء سهلة، حاسبة، وممتعة</footer>
-    </section>
-
-    <!-- ================= الحاسبة ================= -->
+      <header class="intro"><h1>منهج الفيزياء</h1><p>اختر الصف ثم الفصل، واشرح بالقانون والمحاكي.</p></header>
+<div class="years" id="yr" role="tablist"></div>
+<div class="course"><ol class="rail" id="rail"></ol><article class="lesson" id="lesson" aria-live="polite"></article></div>
+</section>
+<!-- ================= الحاسبة ================= -->
     <section class="page" id="p-calc" hidden>
       <div class="pagehead"><h1 tabindex="-1"><i data-lucide="calculator"></i> حاسبة الفيزياء <small class="ltr" style="font-size:1rem;font-weight:400">Physics Calculator</small></h1>
         <p>اختر ما تريد حسابه، اكتب المعطيات، وسنشرح لك الحل خطوة بخطوة.</p></div>
@@ -569,7 +559,7 @@ const C=[
  fn:v=>v.Fr-v.Fl,ex:v=>`${fmt(v.Fr)} − ${fmt(v.Fl)}`,demo:{Fr:30,Fl:12},
  note:r=>r>0?'الناتج موجب: المحصلة نحو اليمين.':r<0?'الناتج سالب: المحصلة نحو اليسار.':'المحصلة صفر: القوى متزنة والجسم لا يتسارع.'},
 {id:'weight',cat:'forces',ar:'الوزن',en:'Weight',sym:'W',unit:'N',ua:'نيوتن',
- desc:'قوة جذب الأرض (أو أي كوكب) للجسم.',f:'W = m × g',
+ desc:'قوة جذب الأرض (أو أي كوكب) للجسم.',f:'F<sub>g</sub> = m × g',
  why:'الوزن قوة، ونحسبه من كتلة الجسم وتسارع الجاذبية.',
  ins:[MS(),G],fn:v=>v.m*v.g,ex:v=>`${fmt(v.m)} × ${fmt(v.g)}`,demo:{m:5}},
 {id:'mass_w',cat:'forces',ar:'الكتلة (من الوزن)',en:'Mass from weight',sym:'m',unit:'kg',ua:'كيلوجرام',
@@ -583,8 +573,8 @@ const C=[
  chk:v=>v.F/v.a<=0?'الكتلة خرجت صفراً أو سالبة، وهذا غير ممكن. القوة والتسارع يجب أن يكونا في نفس الاتجاه (بنفس الإشارة).':null,
  fn:v=>v.F/v.a,ex:v=>`${p(v.F)} ÷ ${p(v.a)}`,demo:{F:60,a:3}},
 {id:'friction',cat:'forces',ar:'قوة الاحتكاك',en:'Friction Force',sym:'f',unit:'N',ua:'نيوتن',
- desc:'القوة التي تعاكس انزلاق سطحين فوق بعضهما.',f:'f = μ × N',
- why:'نستخدمه عندما نعرف معامل الاحتكاك والقوة العمودية (على سطح أفقي N = m × g).',
+ desc:'القوة التي تعاكس انزلاق سطحين فوق بعضهما.',f:'f<sub>k</sub> = μ<sub>k</sub> × F<sub>N</sub>',
+ why:'نستخدمه عندما نعرف معامل الاحتكاك والقوة العمودية (على سطح أفقي F<sub>N</sub> = m × g).',
  ins:[I('mu','μ','معامل الاحتكاك','','رقم بدون وحدة مثل 0.3. كلما زاد زاد الاحتكاك.'),I('N','N','القوة العمودية','force','القوة التي يضغط بها السطح على الجسم')],
  fn:v=>v.mu*v.N,ex:v=>`${fmt(v.mu)} × ${fmt(v.N)}`,demo:{mu:.4,N:50}},
 {id:'spring',cat:'forces',ar:'قوة النابض',en:'Spring Force',sym:'F',unit:'N',ua:'نيوتن',
@@ -762,7 +752,7 @@ const fullSolutionHTML=(c,vals,disp,r)=>{const P=solutionParts(c,vals,disp,r);re
 /* =====================================================================
    التنقل بين الصفحات
    ===================================================================== */
-const NAV=[['home','الرئيسية','house'],['calc','حاسبة الفيزياء','calculator'],['formulas','مكتبة القوانين','library'],['learn','تعلّم الحل','list-checks'],['labs','التجارب التفاعلية','flask-conical'],['quiz','اختبر نفسك','badge-check'],['concepts','المفاهيم الفيزيائية','lightbulb'],['solver','محلّل المسائل','file-search']];
+const NAV=[['home','المنهج','book-open'],['calc','حاسبة الفيزياء','calculator'],['formulas','مكتبة القوانين','library'],['learn','تعلّم الحل','list-checks'],['labs','التجارب التفاعلية','flask-conical'],['quiz','اختبر نفسك','badge-check'],['concepts','المفاهيم الفيزيائية','lightbulb'],['solver','محلّل المسائل','file-search']];
 const PAGES=NAV.map(n=>n[0]);
 let pendingDemo=false,inited={};
 function buildNav(){
@@ -801,10 +791,7 @@ const FEATS=[
  ['quiz','badge-check','اختبر نفسك','Practice Questions','أسئلة بمستويات مختلفة مع شرح لكل إجابة.','ابدأ الاختبار'],
  ['concepts','lightbulb','المفاهيم الفيزيائية','Physics Concepts','اشرح الفكرة قبل القانون: السرعة، القوة، الطاقة، الزخم وغيرها.','اقرأ المفاهيم']
 ];
-function initHome(){
-  $('#feats').innerHTML=FEATS.map(f=>`<article class="card fcard"><div class="ico">${ic(f[1])}</div><h3>${f[2]} <small class="ltr">${f[3]}</small></h3><p>${f[4]}</p><a class="btn btn-primary" href="#${f[0]}">${f[5]}</a></article>`).join('');
-  $('#stats').innerHTML=[[C.length,'حساب فيزيائي'],[6,'تجارب تفاعلية'],[QZ.length,'سؤال اختبار'],[CATS.length,'أقسام']].map(s=>`<div class="stat"><b>${s[0]}</b>${s[1]}</div>`).join('');
-}
+function initHome(){}
 
 /* =====================================================================
    الحاسبة
@@ -1140,6 +1127,7 @@ function fitSims(){if(!scv)return;fitCv(scv,Math.max(260,Math.min(340,window.inn
 function resetSim(){running=false;cancelAnimationFrame(raf);hist=[];sim.reset(SP);drawSim()}
 function startSim(){
   if(running)return;
+  if(sim.S.done)resetSim();
   if(sim.S.t>0&&(sim.S.x>=200||sim.S.y===0||sim.S.t>=30||sim.S.t>=40)&&simId!=='pend'&&simId!=='wave'){resetSim()}
   running=true;lastTs=performance.now();raf=requestAnimationFrame(loop);
 }
@@ -1150,7 +1138,7 @@ function loop(ts){
   const fin=sim.step(dt,SP);
   hist.push([sim.S.t,sim.y(SP)]);if(hist.length>4000)hist.shift();
   drawSim();
-  if(fin){running=false;return}
+  if(fin){running=false;sim.S.done=true;return}
   raf=requestAnimationFrame(loop);
 }
 function drawSim(){
@@ -1187,7 +1175,7 @@ function drawGraph(){
    ===================================================================== */
 const QZ=[
 {l:1,q:'قطعت سيارة 120 m في 10 s. ما سرعتها؟',o:['12 m/s','1200 m/s','0.083 m/s','130 m/s'],e:'v = d ÷ t = 120 ÷ 10 = 12 m/s. أما 0.083 فتأتي من قلب القسمة (الزمن ÷ المسافة).'},
-{l:1,q:'ما وزن جسم كتلته 5 kg على الأرض (g = 9.8 m/s²)؟',o:['49 N','5 N','14.8 N','0.51 N'],e:'W = m × g = 5 × 9.8 = 49 N. الوزن قوة ووحدته النيوتن.'},
+{l:1,q:'ما وزن جسم كتلته 5 kg على الأرض (g = 9.8 m/s²)؟',o:['49 N','5 N','14.8 N','0.51 N'],e:'F<sub>g</sub> = m × g = 5 × 9.8 = 49 N. الوزن قوة ووحدته النيوتن.'},
 {l:1,q:'ما وحدة قياس القوة في النظام الدولي؟',o:['نيوتن (N)','جول (J)','واط (W)','باسكال (Pa)'],e:'القوة تُقاس بالنيوتن. الجول للطاقة، والواط للقدرة، والباسكال للضغط.'},
 {l:1,q:'جسم كتلته 4 kg يتحرك بتسارع 3 m/s². ما القوة المحصلة عليه؟',o:['12 N','7 N','1.33 N','0.75 N'],e:'F = m × a = 4 × 3 = 12 N (قانون نيوتن الثاني).'},
 {l:1,q:'ما وحدة قياس الطاقة في النظام الدولي؟',o:['الجول (J)','النيوتن (N)','الواط (W)','الهرتز (Hz)'],e:'الطاقة والشغل يُقاسان بالجول. الواط هو جول لكل ثانية.'},
@@ -1196,22 +1184,22 @@ const QZ=[
 {l:1,q:'تردد موجة 50 Hz وطولها الموجي 2 m. ما سرعتها؟',o:['100 m/s','25 m/s','52 m/s','0.04 m/s'],e:'v = f × λ = 50 × 2 = 100 m/s.'},
 {l:1,q:'أي الكميات التالية كمية متجهة (لها مقدار واتجاه)؟',o:['السرعة المتجهة','الكتلة','الزمن','الكثافة'],e:'السرعة المتجهة لها مقدار واتجاه. أما الكتلة والزمن والكثافة فكميات قياسية.'},
 {l:1,q:'أنجزت آلة شغلاً مقداره 600 J في 20 s. ما قدرتها؟',o:['30 W','12000 W','580 W','0.033 W'],e:'P = W ÷ t = 600 ÷ 20 = 30 W.'},
-{l:2,q:'تغيرت سرعة دراجة من 5 m/s إلى 25 m/s خلال 4 s. ما تسارعها؟',o:['5 m/s²','7.5 m/s²','80 m/s²','0.2 m/s²'],e:'a = (v_f − v_i) ÷ t = (25 − 5) ÷ 4 = 5 m/s².'},
+{l:2,q:'تغيرت سرعة دراجة من 5 m/s إلى 25 m/s خلال 4 s. ما تسارعها؟',o:['5 m/s²','7.5 m/s²','80 m/s²','0.2 m/s²'],e:'a = (v<sub>f</sub> − v<sub>i</sub>) ÷ t = (25 − 5) ÷ 4 = 5 m/s².'},
 {l:2,q:'ما طاقة حركة جسم كتلته 2 kg وسرعته 6 m/s؟',o:['36 J','72 J','12 J','24 J'],e:'KE = ½ m v² = 0.5 × 2 × 36 = 36 J. الخطأ الشائع نسيان ½ (72) أو عدم تربيع السرعة.'},
 {l:2,q:'ما طاقة الوضع لجسم كتلته 3 kg على ارتفاع 10 m (g = 9.8)؟',o:['294 J','30 J','29.4 J','2.94 J'],e:'PE = m g h = 3 × 9.8 × 10 = 294 J.'},
 {l:2,q:'تؤثر قوة 200 N على مساحة 0.5 m². ما الضغط؟',o:['400 Pa','100 Pa','200.5 Pa','0.0025 Pa'],e:'P = F ÷ A = 200 ÷ 0.5 = 400 Pa. القسمة على عدد أصغر من 1 تكبّر الناتج.'},
 {l:2,q:'ما زخم جسم كتلته 5 kg وسرعته 8 m/s؟',o:['40 kg·m/s','13 kg·m/s','0.625 kg·m/s','320 kg·m/s'],e:'p = m × v = 5 × 8 = 40 kg·m/s.'},
-{l:2,q:'معامل الاحتكاك الحركي 0.4 والقوة العمودية 50 N. ما قوة الاحتكاك؟',o:['20 N','125 N','50.4 N','0.008 N'],e:'f = μ × N = 0.4 × 50 = 20 N.'},
+{l:2,q:'معامل الاحتكاك الحركي 0.4 والقوة العمودية 50 N. ما قوة الاحتكاك؟',o:['20 N','125 N','50.4 N','0.008 N'],e:'f<sub>k</sub> = μ<sub>k</sub> × F<sub>N</sub> = 0.4 × 50 = 20 N.'},
 {l:2,q:'بذلت آلة طاقة مفيدة 80 J من طاقة كلية 200 J. ما كفاءتها؟',o:['40%','250%','2.5%','120%'],e:'η = (80 ÷ 200) × 100 = 40%. الكفاءة لا تتجاوز 100%.'},
 {l:2,q:'قوة 30 N نحو اليمين وقوة 12 N نحو اليسار تؤثران على جسم. ما القوة المحصلة؟',o:['18 N نحو اليمين','42 N نحو اليمين','18 N نحو اليسار','360 N نحو اليمين'],e:'القوتان متعاكستان فنطرح: 30 − 12 = 18 N، والاتجاه مع القوة الأكبر (اليمين).'},
-{l:2,q:'جسم سرعته الابتدائية 10 m/s وتسارعه 2 m/s² لمدة 5 s. ما سرعته النهائية؟',o:['20 m/s','12 m/s','15 m/s','100 m/s'],e:'v_f = v_i + a t = 10 + 2 × 5 = 20 m/s.'},
+{l:2,q:'جسم سرعته الابتدائية 10 m/s وتسارعه 2 m/s² لمدة 5 s. ما سرعته النهائية؟',o:['20 m/s','12 m/s','15 m/s','100 m/s'],e:'v<sub>f</sub> = v<sub>i</sub> + a t = 10 + 2 × 5 = 20 m/s.'},
 {l:2,q:'نابض ثابته 200 N/m استطال 0.05 m. ما قوة النابض؟',o:['10 N','4000 N','0.00025 N','200.05 N'],e:'F = k x = 200 × 0.05 = 10 N.'},
 {l:2,q:'أثرت قوة 20 N لمدة 0.5 s. ما الدفع؟',o:['10 N·s','40 N·s','20.5 N·s','0.025 N·s'],e:'J = F × Δt = 20 × 0.5 = 10 N·s.'},
 {l:2,q:'ما الضغط عند عمق 2 m في الماء (ρ = 1000 kg/m³ و g = 9.8)؟',o:['19600 Pa','9800 Pa','2000 Pa','4900 Pa'],e:'P = ρ g h = 1000 × 9.8 × 2 = 19600 Pa.'},
-{l:3,q:'جسم حجمه 0.002 m³ مغمور كلياً في الماء. ما قوة الطفو (g = 9.8)؟',o:['19.6 N','1960 N','2 N','9.8 N'],e:'F_b = ρ g V = 1000 × 9.8 × 0.002 = 19.6 N.'},
+{l:3,q:'جسم حجمه 0.002 m³ مغمور كلياً في الماء. ما قوة الطفو (g = 9.8)؟',o:['19.6 N','1960 N','2 N','9.8 N'],e:'F<sub>b</sub> = ρ g V = 1000 × 9.8 × 0.002 = 19.6 N.'},
 {l:3,q:'بندول بسيط طوله 1 m (g = 9.8). ما زمنه الدوري تقريباً؟',o:['2.01 s','1.00 s','3.14 s','6.28 s'],e:'T = 2π √(L/g) = 2 × 3.1416 × √(1/9.8) ≈ 2.01 s.'},
 {l:3,q:'كتلة 2 kg بسرعة 6 m/s تصطدم بكتلة 4 kg ساكنة وتلتحمان. ما سرعتهما معاً؟',o:['2 m/s','3 m/s','6 m/s','1.5 m/s'],e:'حفظ الزخم: (2×6 + 4×0) ÷ (2+4) = 12 ÷ 6 = 2 m/s.'},
-{l:3,q:'يبدأ جسم من السكون بتسارع 4 m/s² ويقطع 18 m. ما سرعته النهائية؟',o:['12 m/s','72 m/s','8.5 m/s','6 m/s'],e:'v_f = √(v_i² + 2 a d) = √(0 + 2×4×18) = √144 = 12 m/s.'},
+{l:3,q:'يبدأ جسم من السكون بتسارع 4 m/s² ويقطع 18 m. ما سرعته النهائية؟',o:['12 m/s','72 m/s','8.5 m/s','6 m/s'],e:'v<sub>f</sub> = √(v<sub>i</sub>² + 2 a d) = √(0 + 2×4×18) = √144 = 12 m/s.'},
 {l:3,q:'سرعة 72 km/h تساوي كم m/s؟',o:['20 m/s','72 m/s','259.2 m/s','2 m/s'],e:'نقسم على 3.6: 72 ÷ 3.6 = 20 m/s.'},
 {l:3,q:'إذا تضاعفت كتلة جسم مع بقاء القوة ثابتة، فماذا يحدث للتسارع؟',o:['يقل إلى النصف','يتضاعف','لا يتغير','يصبح أربعة أمثاله'],e:'a = F ÷ m، فعندما تتضاعف m يصبح التسارع نصف قيمته.'},
 {l:3,q:'كرتان (10 kg و 1 kg) تسقطان من نفس الارتفاع في الفراغ. أيهما تصل أولاً؟',o:['تصلان معاً','الثقيلة أولاً','الخفيفة أولاً','لا يمكن تحديد ذلك'],e:'في غياب مقاومة الهواء يكون التسارع g نفسه لكل الأجسام، فلا تؤثر الكتلة في زمن السقوط.'},
@@ -1279,9 +1267,9 @@ function quizStart(level){
 const CPT=[
  ['gauge','السرعة والسرعة المتجهة','<p><b>السرعة</b> تخبرك «كم بسرعة» يتحرك الجسم، أما <b>السرعة المتجهة</b> فتخبرك كم بسرعة <b>وفي أي اتجاه</b>. تخيّل أنك تسير في دائرة وتعود لنقطة البداية: سرعتك لم تكن صفراً، لكن إزاحتك صفر.</p><div class="key">فكرة سريعة: المسافة والسرعة كميتان قياسيتان، والإزاحة والسرعة المتجهة كميتان متجهتان.</div>',['speed','velocity','avgspeed']],
  ['trending-up','التسارع','<p>التسارع هو معدل تغير السرعة. إذا زادت سرعتك فالتسارع موجب (في اتجاه الحركة)، وإذا قلّت فهو سالب (تباطؤ). والجسم الذي يغيّر اتجاهه يتسارع أيضاً حتى لو بقيت سرعته ثابتة.</p><div class="key">فكرة سريعة: تسارع 5 m/s² يعني أن السرعة تزداد 5 m/s كل ثانية.</div>',['accel','vf','time2']],
- ['scale','الكتلة والوزن','<p><b>الكتلة</b> مقدار المادة في الجسم وتُقاس بالكيلوجرام وهي ثابتة في أي مكان. <b>الوزن</b> قوة جذب الكوكب للجسم ويُقاس بالنيوتن ويتغير حسب الجاذبية. على القمر كتلتك نفسها لكن وزنك أقل بحوالي ست مرات.</p><div class="key">فكرة سريعة: W = m × g، والوزن قوة (اتجاهه نحو مركز الأرض).</div>',['weight','mass_w']],
+ ['scale','الكتلة والوزن','<p><b>الكتلة</b> مقدار المادة في الجسم وتُقاس بالكيلوجرام وهي ثابتة في أي مكان. <b>الوزن</b> قوة جذب الكوكب للجسم ويُقاس بالنيوتن ويتغير حسب الجاذبية. على القمر كتلتك نفسها لكن وزنك أقل بحوالي ست مرات.</p><div class="key">فكرة سريعة: F<sub>g</sub> = m × g، والوزن قوة (اتجاهه نحو مركز الأرض).</div>',['weight','mass_w']],
  ['dumbbell','قوانين نيوتن للحركة','<p><b>الأول:</b> الجسم الساكن يبقى ساكناً والمتحرك يستمر بسرعة ثابتة ما لم تؤثر عليه قوة محصلة (القصور الذاتي).<br><b>الثاني:</b> القوة المحصلة = الكتلة × التسارع.<br><b>الثالث:</b> لكل فعل رد فعل مساوٍ له في المقدار ومعاكس في الاتجاه، ويؤثران على جسمين مختلفين.</p><div class="key">فكرة سريعة: إذا كانت القوة المحصلة صفراً فالتسارع صفر (لكن الجسم قد يتحرك بسرعة ثابتة).</div>',['force','netforce','mass_fa']],
- ['wind','الاحتكاك','<p>الاحتكاك قوة تعاكس الحركة أو محاولة الحركة بين سطحين متلامسين. الاحتكاك <b>الساكن</b> يمنع الجسم من التحرك حتى حد معين، ثم يصبح الاحتكاك <b>الحركي</b> وهو عادة أقل. يعتمد الاحتكاك على نوع السطحين وعلى القوة العمودية، وليس على مساحة التلامس.</p><div class="key">فكرة سريعة: f = μ × N، وعلى سطح أفقي N = m × g.</div>',['friction']],
+ ['wind','الاحتكاك','<p>الاحتكاك قوة تعاكس الحركة أو محاولة الحركة بين سطحين متلامسين. الاحتكاك <b>الساكن</b> يمنع الجسم من التحرك حتى حد معين، ثم يصبح الاحتكاك <b>الحركي</b> وهو عادة أقل. يعتمد الاحتكاك على نوع السطحين وعلى القوة العمودية، وليس على مساحة التلامس.</p><div class="key">فكرة سريعة: f<sub>k</sub> = μ<sub>k</sub> × F<sub>N</sub>، وعلى سطح أفقي F<sub>N</sub> = m × g.</div>',['friction']],
  ['hammer','الشغل والقدرة','<p>نقول إن قوة <b>بذلت شغلاً</b> عندما تحرّك جسماً في اتجاه القوة. حمل كتاب ثابتاً لا يُعتبر شغلاً بالمعنى الفيزيائي لأن الإزاحة صفر. <b>القدرة</b> تخبرك بسرعة إنجاز الشغل: آلتان تنجزان نفس الشغل، الأقوى هي التي تنجزه في زمن أقل.</p><div class="key">فكرة سريعة: W = F × d و P = W / t.</div>',['work','power']],
  ['zap','الطاقة وحفظ الطاقة','<p>الطاقة هي القدرة على بذل شغل. <b>طاقة الحركة</b> للأجسام المتحركة، و<b>طاقة الوضع</b> للأجسام المرتفعة. عندما تسقط كرة تتحول طاقة وضعها إلى طاقة حركة. الطاقة لا تفنى ولا تُستحدث، بل تتحول من شكل إلى آخر، ولذلك لا تزيد الكفاءة عن 100%.</p><div class="key">فكرة سريعة: الطاقة الميكانيكية = طاقة الحركة + طاقة الوضع.</div>',['ke','pe','me','eff']],
  ['target','الزخم والتصادمات','<p>الزخم يجمع الكتلة والسرعة معاً: شاحنة بطيئة قد يكون زخمها أكبر من رصاصة سريعة. في أي تصادم داخل نظام معزول يبقى <b>مجموع الزخم ثابتاً</b>. والدفع (قوة × زمن) يغيّر الزخم، ولهذا تطيل حقيبة الهواء زمن التصادم فتقلل القوة.</p><div class="key">فكرة سريعة: p = m × v، والدفع = التغير في الزخم.</div>',['mom','impulse','dp','collide']],
@@ -1437,6 +1425,112 @@ function init(){
 }
 document.addEventListener('DOMContentLoaded',init);
 window.addEventListener('load',icons);
+</script>
+<script>
+/* إضافة المنهج السعودي: ضعها بعد سكربت الموقع وقبل </body> */
+'use strict';
+(()=>{
+Object.assign(U,{temp:{'°C':1},shc:{'J/kg·K':1},ang:{'°':1}});Object.assign(GN,{temp:'فرق الحرارة',shc:'السعة الحرارية',ang:'زاوية'});
+/* ---- رموز صحيحة حسب ترميز الكتاب ---- */
+const fix=(id,o)=>Object.assign(CBY[id],o);
+fix('weight',{sym:'F<sub>g</sub>',f:'F<sub>g</sub> = m g'});
+fix('friction',{sym:'f<sub>k</sub>',f:'f<sub>k</sub> = μ<sub>k</sub> F<sub>N</sub>'});
+QZ.forEach(q=>q.e=q.e.replace(/\b([vF])_([fib])\b/g,'$1<sub>$2</sub>'));
+
+/* ---- قوانين فصول ثاني ثانوي ---- */
+CATS.push({id:'rot',ar:'الجاذبية والدوران',en:'Gravity & Rotation',ic:'orbit'},{id:'heat',ar:'الحرارة',en:'Thermal',ic:'thermometer'});
+const add=c=>{C.push(c);CBY[c.id]=c};
+const n=(k,s,name,u,o)=>I(k,s,name,u||'','',o);
+add({id:'grav',cat:'rot',ar:'قانون الجذب الكوني',en:'Universal Gravitation',sym:'F',unit:'N',ua:'نيوتن',desc:'قوة التجاذب بين كتلتين.',f:'F = G m<sub>1</sub>m<sub>2</sub> / r²',why:'عند معرفة الكتلتين والمسافة بين مركزيهما.',ins:[n('a','m<sub>1</sub>','الكتلة الأولى','mass',{pos:1}),n('b','m<sub>2</sub>','الكتلة الثانية','mass',{pos:1}),n('r','r','البعد بين المركزين','len',{pos:1})],fn:v=>6.67e-11*v.a*v.b/v.r**2,ex:v=>`6.67×10<sup>−11</sup> × ${fmt(v.a)} × ${fmt(v.b)} ÷ ${fmt(v.r)}²`,demo:{a:1000,b:500,r:2}});
+add({id:'torque',cat:'rot',ar:'العزم',en:'Torque',sym:'τ',unit:'N·m',ua:'نيوتن متر',desc:'قدرة القوة على إحداث دوران.',f:'τ = F r sin θ',why:'عند تأثير قوة على بعد من محور الدوران.',ins:[n('F','F','القوة','force'),n('r','r','البعد عن المحور','len'),n('a','θ','الزاوية','ang')],fn:v=>v.F*v.r*Math.sin(v.a*Math.PI/180),ex:v=>`${fmt(v.F)} × ${fmt(v.r)} × sin ${fmt(v.a)}°`,demo:{F:50,r:.4,a:90}});
+add({id:'heatq',cat:'heat',ar:'كمية الحرارة',en:'Heat',sym:'Q',unit:'J',ua:'جول',desc:'الحرارة اللازمة لتغيير درجة الحرارة.',f:'Q = m C ΔT',why:'عند تغير درجة الحرارة دون تغير الحالة.',ins:[n('m','m','الكتلة','mass',{pos:1}),n('c','C','السعة الحرارية النوعية','shc',{pos:1}),n('d','ΔT','التغير في الحرارة','temp',{neg:1})],fn:v=>v.m*v.c*v.d,ex:v=>`${fmt(v.m)} × ${fmt(v.c)} × ${p(v.d)}`,demo:{m:2,c:4180,d:10}});
+
+/* ---- محاكيات جديدة ---- */
+const K=(k,l,min,max,val,u,step=1)=>({k,l,min,max,val,u,step,rs:1});
+const R=Math.PI/180,T=(g,s,x,y)=>txt(g,s,x,y,css('--text'),'bold 15px Cairo,sans-serif');
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+const mk=(id,ic,ar,en,principle,ctl,gl,o)=>Sims[id]=Object.assign({ic,ar,en,info:'غيّر القيم ثم اضغط «بدء».',principle,ctl,gl,reset(){this.S={t:0}},step(dt){this.S.t+=dt;return false},y(){return this.S.t}},o);
+const f2=x=>(+x.toPrecision(3)).toString();
+
+mk('vec','move-up-right','جمع المتجهات','Vectors','R² = A² + B² + 2AB cos θ',[K('A','المتجه A',1,10,6,'N'),K('B','المتجه B',1,10,8,'N'),K('q','الزاوية θ',0,180,90,'°')],'R',{
+ r(P){return Math.sqrt(P.A**2+P.B**2+2*P.A*P.B*Math.cos(P.q*R))},y(P){return this.r(P)},
+ out(P){return [['المحصلة R',f2(this.r(P)),'N']]},
+ draw(g,w,h,P){const s=(h-60)/20,x=w/2-60,y=h-30,ax=x+P.A*s,bx=ax+P.B*s*Math.cos(P.q*R),by=y-P.B*s*Math.sin(P.q*R);arrow(g,x,y,ax,y,'#2563EB');arrow(g,ax,y,bx,by,'#16a34a');arrow(g,x,y,bx,by,'#dc2626')}});
+mk('proj','target','المقذوفات','Projectile','x = vᵢ cos θ · t ، y = vᵢ sin θ · t − ½gt²',[K('v','السرعة الابتدائية',5,40,25,'m/s'),K('q','زاوية الإطلاق',10,80,45,'°')],'y (m)',{
+ step(dt,P){const e=2*P.v*Math.sin(P.q*R)/9.8;this.S.t=Math.min(e,this.S.t+dt);return this.S.t>=e},
+ pos(t,P){return [P.v*Math.cos(P.q*R)*t,P.v*Math.sin(P.q*R)*t-4.9*t*t]},y(P){return this.pos(this.S.t,P)[1]},
+ out(P){const [x,y]=this.pos(this.S.t,P);return [['x',f2(x),'m'],['y',f2(y),'m'],['المدى',f2(P.v**2*Math.sin(2*P.q*R)/9.8),'m']]},
+ draw(g,w,h,P){const s=Math.min((w-40)/165,(h-40)/82),X=t=>{const [x,y]=this.pos(t,P);return [20+x*s,h-20-y*s]};for(let t=0;t<this.S.t;t+=.15)dot(g,...X(t),3,'#94a3b8');dot(g,...X(this.S.t),9,'#2563EB')}});
+mk('circ','refresh-cw','الحركة الدائرية','Circular Motion','a_c = v² / r ، F_c = m a_c',[K('r','نصف القطر',1,5,3,'m'),K('v','السرعة',1,15,6,'m/s'),K('m','الكتلة',1,10,2,'kg')],'x (m)',{
+ y(P){return P.r*Math.cos(P.v/P.r*this.S.t)},
+ out(P){return [['التسارع المركزي',f2(P.v**2/P.r),'m/s²'],['القوة المركزية',f2(P.m*P.v**2/P.r),'N']]},
+ draw(g,w,h,P){const s=(h/2-30)/5,a=P.v/P.r*this.S.t,x=w/2+P.r*s*Math.cos(a),y=h/2-P.r*s*Math.sin(a);g.strokeStyle=css('--muted');g.beginPath();g.arc(w/2,h/2,P.r*s,0,7);g.stroke();dot(g,x,y,10,'#2563EB');arrow(g,x,y,x+(w/2-x)*.45,y+(h/2-y)*.45,'#dc2626');arrow(g,x,y,x-50*Math.sin(a),y-50*Math.cos(a),'#16a34a')}});
+mk('grav','orbit','الجاذبية والمدارات','Gravity','v = √(GM / r) — كلما ابتعد القمر قلّت سرعته',[K('r','نصف قطر المدار',7,42,10,'×10⁶ m')],'v (km/s)',{
+ v(P){return Math.sqrt(3.98e14/(P.r*1e6))},y(P){return this.v(P)/1000},
+ out(P){return [['السرعة المدارية',f2(this.v(P)/1000),'km/s'],['g عند المدار',f2(3.98e14/(P.r*1e6)**2),'m/s²'],['الزمن الدوري',f2(2*Math.PI*P.r*1e6/this.v(P)/3600),'h']]},
+ draw(g,w,h,P){const d=45+(h/2-65)*(P.r-7)/35,a=this.S.t*30/P.r**1.5*3;dot(g,w/2,h/2,26,'#2563EB');dot(g,w/2+d*Math.cos(a),h/2-d*Math.sin(a),8,'#f59e0b')}});
+mk('rot','scale','العزم والاتزان','Torque Balance','يتزن الجسم عندما F₁r₁ = F₂r₂',[K('a','F₁',1,20,10,'N'),K('x','r₁',1,5,3,'m'),K('b','F₂',1,20,15,'N'),K('z','r₂',1,5,2,'m')],'Στ',{
+ net(P){return P.a*P.x-P.b*P.z},y(P){return this.net(P)},
+ out(P){const q=this.net(P);return [['محصلة العزم',f2(q),'N·m'],['الحالة',q===0?'متزن':q>0?'يدور عكس الساعة':'يدور مع الساعة','']]},
+ draw(g,w,h,P){const q=Math.sign(this.net(P))*.15,s=(w/2-30)/5,at=d=>[w/2+d*s*Math.cos(q),h/2+d*s*Math.sin(q)*(-1)];g.strokeStyle=css('--text');g.lineWidth=6;g.beginPath();g.moveTo(...at(-5));g.lineTo(...at(5));g.stroke();dot(g,...at(-P.x),8+P.a/2,'#2563EB');dot(g,...at(P.z),8+P.b/2,'#dc2626');dot(g,w/2,h/2+16,8,'#64748b')}});
+mk('coll','target','التصادم وحفظ الزخم','Momentum','m₁v₁ = (m₁ + m₂) v_f — تصادم تلتحم فيه العربتان',[K('a','m₁',1,10,2,'kg'),K('v','v₁',1,10,6,'m/s'),K('b','m₂ (ساكنة)',1,10,4,'kg')],'v (m/s)',{
+ cur(P){return this.S.t<2?P.v:P.a*P.v/(P.a+P.b)},y(P){return this.cur(P)},step(dt){this.S.t+=dt;return this.S.t>=4},
+ out(P){return [['السرعة الآن',f2(this.cur(P)),'m/s'],['الزخم الكلي',f2(P.a*P.v),'kg·m/s']]},
+ draw(g,w,h,P){const t=this.S.t,m=w*.45,x=t<2?m*t/2:m+(t-2)*this.cur(P)*w/45,x2=t<2?m+44:x+44;g.fillStyle='#2563EB';g.fillRect(x,h/2,44,30);g.fillStyle='#dc2626';g.fillRect(x2,h/2,44,30);T(g,t<2?'قبل التصادم':'بعد التصادم',w/2,40)}});
+mk('erg','zap','حفظ الطاقة','Energy','KE + PE = ثابت (بإهمال الاحتكاك)',[K('H','الارتفاع',1,20,10,'m'),K('m','الكتلة',1,10,2,'kg')],'KE (J)',{
+ hh(P){return Math.max(0,P.H-4.9*this.S.t**2)},y(P){return P.m*9.8*(P.H-this.hh(P))},step(dt,P){this.S.t+=dt;return this.hh(P)===0},
+ out(P){return [['PE',f2(P.m*9.8*this.hh(P)),'J'],['KE',f2(this.y(P)),'J'],['المجموع',f2(P.m*9.8*P.H),'J']]},
+ draw(g,w,h,P){const k=this.hh(P)/P.H;dot(g,w*.3,30+(h-60)*(1-k),14,'#f59e0b');[[k,'#7c3aed','PE'],[1-k,'#16a34a','KE']].forEach(([v,c,l],i)=>{const x=w*.55+i*70;g.fillStyle=c;g.fillRect(x,h-30-v*(h-70),44,v*(h-70));T(g,l,x+22,h-10)})}});
+mk('heat','thermometer','الاتزان الحراري','Thermal Equilibrium','خلط ماءين: T_f = (m₁T₁ + m₂T₂) / (m₁ + m₂)',[K('a','m₁ ساخن',1,10,2,'kg'),K('x','T₁',40,100,80,'°C'),K('b','m₂ بارد',1,10,3,'kg'),K('z','T₂',0,35,20,'°C')],'T (°C)',{
+ tf(P){return (P.a*P.x+P.b*P.z)/(P.a+P.b)},at(T0,P){return this.tf(P)+(T0-this.tf(P))*Math.exp(-this.S.t)},y(P){return this.at(P.x,P)},step(dt){this.S.t+=dt;return this.S.t>=6},
+ out(P){return [['الساخن',f2(this.at(P.x,P)),'°C'],['البارد',f2(this.at(P.z,P)),'°C'],['النهائية',f2(this.tf(P)),'°C']]},
+ draw(g,w,h,P){[[P.x,'#dc2626'],[P.z,'#2563EB']].forEach(([v,c],i)=>{const t=this.at(v,P),x=w*(.3+.3*i);g.fillStyle=c;g.fillRect(x,h-30-t*(h-70)/100,50,t*(h-70)/100);T(g,f2(t)+' °C',x+25,h-10)})}});
+mk('buoy','droplets','الطفو','Buoyancy','يطفو الجسم إذا كانت كثافته أقل من كثافة السائل',[K('o','كثافة الجسم',200,2000,600,'kg/m³',100),K('l','كثافة السائل',700,1400,1000,'kg/m³',100)],'الجزء المغمور',{
+ y(P){return Math.min(1,P.o/P.l)},
+ out(P){return [['الجزء المغمور',f2(this.y(P)*100),'%'],['الحالة',P.o<P.l?'يطفو':P.o>P.l?'يغرق':'معلّق','']]},
+ draw(g,w,h,P){const s=h*.4,top=P.o>P.l?h-70:s-60*(1-this.y(P));g.fillStyle='#7dd3fc';g.fillRect(0,s,w,h-s);g.fillStyle='#b45309';g.fillRect(w/2-30,top,60,60)}});
+
+mk('meas','ruler','دقة القياس','Measurement','دقة الأداة = أصغر تدريج ، وهامش الخطأ = نصف أصغر تدريج',[K('L','الطول الحقيقي',1,9,5.37,'cm',.01),K('d','أصغر تدريج',1,10,1,'mm')],'القراءة (cm)',{
+ y(P){const d=P.d/10;return Math.round(P.L/d)*d},
+ out(P){return [['القراءة',this.y(P).toFixed(2),'cm'],['هامش الخطأ','±'+(P.d/20).toFixed(2),'cm']]},
+ draw(g,w,h,P){const s=(w-40)/10,m=h/2;g.fillStyle='#2563EB';g.fillRect(20,m-36,P.L*s,22);g.fillStyle=css('--text');for(let i=0;i<=100;i+=P.d)g.fillRect(20+i*s/10,m,1,i%10?10:20);for(let i=0;i<=10;i++)T(g,String(i),20+i*s,m+40)}});
+
+/* [الفصل، الدروس، المحاكيات، القوانين] */
+const BOOK=[['أول ثانوي','فيزياء 1',[
+['مدخل إلى علم الفيزياء','الرياضيات والفيزياء|القياس','meas',''],
+['تمثيل الحركة','تصوير الحركة|الموقع والزمن|منحنى الموقع – الزمن|السرعة المتجهة','motion','speed velocity disp'],
+['الحركة المتسارعة','التسارع|الحركة بتسارع ثابت|السقوط الحر','fall','accel vf disp2 vf2'],
+['القوى في بُعد واحد','القوة والحركة|استخدام قوانين نيوتن|قوى التأثير المتبادل','newton','force weight netforce'],
+['القوى في بُعدين','المتجهات|الاحتكاك|القوة والحركة في بُعدين','vec friction','friction'],
+['الحركة في بُعدين','حركة المقذوف|الحركة الدائرية|السرعة المتجهة النسبية','proj circ','']]],
+['ثاني ثانوي','فيزياء 2',[
+['الجاذبية','حركة الكواكب والجاذبية|استخدام قانون الجذب الكوني','grav','grav'],
+['الحركة الدورانية','وصف الحركة الدورانية|ديناميكا الحركة الدورانية|الاتزان','rot','torque'],
+['الزخم وحفظه','الدفع والزخم|حفظ الزخم','coll','mom impulse collide'],
+['الشغل والطاقة والآلات البسيطة','الطاقة والشغل|الآلات','erg','work power eff'],
+['الطاقة وحفظها','الأشكال المتعددة للطاقة|حفظ الطاقة','erg pend','ke pe me'],
+['الطاقة الحرارية','درجة الحرارة والطاقة الحرارية|تغيرات حالة المادة وقوانين الديناميكا الحرارية','heat','heatq'],
+['حالات المادة','','buoy','pressure liquid buoy'],
+['الاهتزازات والموجات','','pend wave','period wspeed pend']]]];
+let yi=store.get('yi',0),ci=store.get('ci',0),pending=null;
+const words=x=>x?x.split(' '):[];
+function course(){
+ if(!BOOK[yi])yi=0; const list=BOOK[yi][2]; if(!list[ci])ci=0;
+ const [t,ls,sm,lw]=list[ci];
+ $('#yr').innerHTML=BOOK.map((b,i)=>`<button role="tab" aria-selected="${i===yi}" data-i="${i}"><b>${b[0]}</b><span>${b[1]}</span></button>`).join('');
+ $('#rail').innerHTML=list.map((c,i)=>`<li><button aria-current="${i===ci}" data-i="${i}"><i>${i+1}</i>${c[0]}</button></li>`).join('');
+ $('#lesson').innerHTML=`<h2>${t}</h2>${ls?`<ul class="topics">${ls.split('|').map(x=>`<li>${x}</li>`).join('')}</ul>`:''}
+ <h3>اشرح بالمحاكي</h3><div class="btnrow">${words(sm).map(x=>`<button class="btn btn-primary btn-lg" data-s="${x}">${Sims[x].ar}</button>`).join('')}</div>
+ ${lw?`<h3>قوانين الفصل</h3><div class="laws">${words(lw).map(x=>`<a href="#calc/${x}"><span>${CBY[x].ar}</span><bdi dir="ltr">${CBY[x].f}</bdi></a>`).join('')}</div>`:''}`;
+ $$('#yr button').forEach(b=>b.onclick=()=>{yi=+b.dataset.i;ci=0;save()});
+ $$('#rail button').forEach(b=>b.onclick=()=>{ci=+b.dataset.i;save()});
+ $$('#lesson [data-s]').forEach(b=>b.onclick=()=>{pending=b.dataset.s;go('labs')});
+}
+const save=()=>{store.set('yi',yi);store.set('ci',ci);course()};
+course();
+window.addEventListener('hashchange',()=>{if(pending&&location.hash==='#labs'){mountSim(pending);pending=null}});
+document.addEventListener('DOMContentLoaded',()=>{if(pending){mountSim(pending)}});
+})();
 </script>
 </body>
 </html>
